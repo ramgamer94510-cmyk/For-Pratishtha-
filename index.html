@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pratishtha 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#ffd6e7;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+.container{
+  width:100vw;height:100vh;
+  display:flex;justify-content:center;align-items:center;
+}
+
+.book{
+  width:90%;max-width:420px;height:85%;
+  background:#fff;border-radius:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
+  z-index:10;
+}
+
+/* ✉️ ENVELOPE OVERLAY */
+.envelope-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.25);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+}
+.envelope-overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.envelope{
+  width:180px;height:120px;
+  background:#fff;
+  position:relative;
+  border-radius:6px;
+  animation:envPop .5s ease;
+}
+.envelope::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#ffc1dc,#ffe4ef);
+  clip-path:polygon(0 0,100% 0,50% 55%);
+}
+.envelope::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:2px solid #ff9dbb;
+  border-radius:6px;
+}
+.heart-stamp{
+  position:absolute;
+  top:45%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:26px;
+  animation:pulse 1.2s infinite;
+}
+.envelope.open{
+  animation:envOpen 1s ease forwards;
+}
+@keyframes envPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes envOpen{to{transform:translateY(-40px) scale(1.05);opacity:0}}
+
+.page{
+  position:absolute;inset:0;
+  padding:30px;
+  display:flex;flex-direction:column;
+  justify-content:center;text-align:center;
+  opacity:0;transform:scale(.96);
+  transition:all .9s ease;
+  pointer-events:none;
+}
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  color:#e75480;
+  margin-bottom:16px;
+}
+
+/* COVER */
+.cover{
+  background:linear-gradient(135deg,#ffb6d5,#ffe6f2);
+  color:white;
+}
+.cover h1{font-size:36px}
+.cover p{font-size:14px;margin-top:10px}
+
+/* 🐰 BUNNY */
+.bunny{
+  margin-top:26px;
+  font-family:monospace;
+  font-size:22px;
+  position:relative;
+  animation:hover 4s ease-in-out infinite,
+           bounce 2.6s ease-in-out infinite;
+}
+.bunny-heart{
+  color:#ff4da6;
+  animation:pulse 1.4s infinite;
+}
+
+/* TEXT */
+.lines span{
+  display:block;
+  opacity:0;
+  transform:translateY(8px);
+  margin-bottom:6px;
+}
+.page.active .lines span{animation:lineFade .8s ease forwards}
+
+/* BUTTONS */
+.buttons{
+  position:absolute;bottom:18px;width:100%;
+  display:flex;justify-content:space-between;
+  padding:0 30px;
+}
+button{
+  background:#e75480;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:box-shadow .3s, transform .15s;
+}
+
+/* 🌸 PINK GLOW — ONLY ADDITION */
+button:hover{
+  box-shadow:
+    0 0 8px #ff8fc7,
+    0 0 18px #ff8fc7;
+}
+button:active{
+  transform:scale(.94);
+  box-shadow:
+    0 0 12px #ff5fb1,
+    0 0 30px #ff5fb1,
+    0 0 50px #ffb6d9;
+}
+
+/* SECRET */
+.secret-trigger{
+  margin-top:12px;
+  font-size:12px;
+  color:#c97a96;
+  cursor:pointer;
+}
+.secret{margin-top:12px;min-height:36px;font-size:14px}
+
+/* FADE PAGE */
+.fade-page{background:black;color:white}
+.fade-text{font-size:20px;opacity:0}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  color:#ff9dbb;
+  font-size:14px;
+  animation:float 9s linear infinite;
+  pointer-events:none;
+  z-index:50;
+}
+
+/* FIREWORKS */
+.rocket{position:absolute;width:3px;height:14px;background:#ff69b4}
+.particle{position:absolute;width:5px;height:5px;border-radius:50%}
+
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+@keyframes pulse{50%{transform:scale(1.3)}}
+@keyframes lineFade{to{opacity:1;transform:none}}
+@keyframes float{to{transform:translateY(-900px);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-overlay" id="env">
+  <div class="envelope" id="envBox">
+    <div class="heart-stamp">❤️</div>
+  </div>
+</div>
+
+<div class="container">
+<div class="book">
+
+<div class="page cover active">
+<h1>For Pratishtha 🤍</h1>
+<p>This is a small gentle place made just for you.</p>
+<pre class="bunny">
+(\_/)
+(•‿•)
+(<span class="bunny-heart">❤️</span>)
+</pre>
+</div>
+
+<div class="page">
+<h1>Hello Pratishtha 🌸</h1>
+<div class="lines">
+<span>You bring a calm energy.</span>
+<span>Your presence feels warm.</span>
+<span>Moments feel lighter around you.</span>
+<span>That’s something rare.</span>
+</div>
+</div>
+
+<div class="page">
+<h1>Something I Feel</h1>
+<div class="lines">
+<span>You leave an impression.</span>
+<span>Your kindness is noticeable.</span>
+<span>You carry quiet beauty.</span>
+<span>It stays longer than words.</span>
+</div>
+</div>
+
+<div class="page">
+<h1>If You Ever Wonder</h1>
+<div class="lines">
+<span>You matter deeply.</span>
+<span>You are appreciated.</span>
+<span>You are seen.</span>
+<span>Always.</span>
+</div>
+</div>
+
+<div class="page last-page">
+<h1>That’s All</h1>
+<div class="lines">
+<span>This took time.</span>
+<span>And care.</span>
+<span>For Pratishtha.</span>
+<span>Truly.</span>
+</div>
+
+<div class="secret-trigger" onclick="unlock()">one last thing…</div>
+<div class="secret" id="secret"></div>
+</div>
+
+<div class="page fade-page">
+<div class="fade-text" id="fadeText"></div>
+</div>
+
+<div class="buttons">
+<button onclick="prev()">← Back</button>
+<button onclick="next()">Next →</button>
+</div>
+
+</div>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;
+
+function show(i){
+ pages.forEach((p,idx)=>p.classList.toggle('active',idx===i));
+}
+
+function withEnvelope(cb){
+ env.classList.add('show');
+ envBox.classList.remove('open');
+ setTimeout(()=>envBox.classList.add('open'),300);
+ setTimeout(()=>{
+  env.classList.remove('show');
+  cb();
+ },1200);
+}
+
+function next(){
+ if(current<pages.length-1){
+  withEnvelope(()=>{current++;show(current);if(current===pages.length-1)startFade();});
+ }
+}
+function prev(){
+ if(current>0){
+  withEnvelope(()=>{current--;show(current);});
+ }
+}
+
+function unlock(){
+ const pass=prompt("Enter the secret password 🤍");
+ if(pass!=="secret143")return;
+
+ let txt="I want to marry you one day 💖🎀✨";
+ let i=0;secret.innerHTML="";
+ (function type(){
+  if(i<txt.length){
+   secret.innerHTML+=txt[i++];
+   setTimeout(type,90);
+  }
+ })();
+ fire();
+}
+
+function fire(){
+ for(let i=0;i<3;i++)setTimeout(fw,i*400);
+}
+function fw(){
+ let r=document.createElement('div');
+ r.className='rocket';
+ r.style.left=Math.random()*100+'%';
+ r.style.bottom='0';
+ document.body.appendChild(r);
+ setTimeout(()=>{
+  let b=r.getBoundingClientRect();
+  r.remove();
+  for(let i=0;i<12;i++){
+   let p=document.createElement('div');
+   p.className='particle';
+   p.style.background=i%2?'#ff69b4':'#ffd700';
+   p.style.left=b.left+'px';
+   p.style.top=b.top+'px';
+   document.body.appendChild(p);
+   setTimeout(()=>p.remove(),1500);
+  }
+ },1800);
+}
+
+setInterval(()=>{
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.bottom='-20px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+},1500);
+
+function startFade(){
+ setTimeout(()=>{
+  fadeText.style.opacity=1;
+  let t="I love you ❤️✨";
+  let i=0;
+  (function type(){
+   if(i<t.length){
+    fadeText.innerHTML+=t[i++];
+    setTimeout(type,120);
+   }
+  })();
+ },30000);
+}
+</script>
+
+</body>
+</html>
